@@ -1,18 +1,41 @@
+### Host Preparation:
+
+You will need to install:
+* [ ] Vagrant
+* [ ] Git
+
+CD into whatever directory you like to code from, then clone the project.
+```
+git clone https://github.com/Ecotrust/wcbluepages.git
+cd ./wcbluepages
+```
+
 Decide if you want to use Ubuntu 20.04 (Focal) or 22.04 (Jammy).
 For now we'll use Focal since Jammy does not allow rsa auth by default, but we'd need to configure vagrant to support something else.
+If NOT using Focal (20.04) you'll need to change which line of installing postgres/postGIS is commented out in ./deploy/linux_deps.sh
 
+Boot and log in to the VM:
 ```
 vagrant up
 vagrant ssh
 ```
 
-If NOT using Focal (20.04) you'll need to change which line of installing postgres/postGIS is commented out in ./deploy/linux_deps.sh
-
+### Installation on your VM:
 ```
 cd /usr/local/apps/wcbluepages/deploy/
 sudo ./linux_deps.sh
 ./linux_pyenv.sh
-source /usr/local/apps/wcbluepages/env/bin/activate
+source /usr/local/apps/env/bin/activate
+```
+
+### DJ Alias:
+
+`sudo vim /etc/bash.bashrc`
+
+Add the following lines to the bottom:
+```
+alias dj="/usr/local/apps/env/bin/python /usr/local/apps/wcbluepages/bluepages/manage.py"
+alias djrun="dj runserver 0.0.0.0:8000"
 ```
 
 * create DB
