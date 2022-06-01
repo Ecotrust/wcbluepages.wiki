@@ -54,4 +54,5 @@ Restart Postgres, then apply the database migrations
 ```
 sudo service postgresql restart
 dj migrate
+dj createsuperuser
 ```
