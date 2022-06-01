@@ -38,4 +38,20 @@ alias dj="/usr/local/apps/env/bin/python /usr/local/apps/wcbluepages/bluepages/m
 alias djrun="dj runserver 0.0.0.0:8000"
 ```
 
-* create DB
+### Database:
+Create the DB ('12' for 20.04 Focal -- use '14' below for 22.04 Jammy):
+```
+sudo -u postgres createdb bluepages
+sudo vim /etc/postgresql/12/main/pg_hba.conf
+```
+
+Edit the config so that the first uncommented line (near the bottom) has the method 'trust':
+```
+local   all             postgres                                trust
+```
+
+Restart Postgres, then apply the database migrations
+```
+sudo service postgresql restart
+dj migrate
+```
