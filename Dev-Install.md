@@ -55,4 +55,6 @@ Restart Postgres, then apply the database migrations
 sudo service postgresql restart
 dj migrate
 dj createsuperuser
+dj loaddata /usr/local/apps/wcbluepages/bluepages/address/fixtures/initial.json
+dj loaddata /usr/local/apps/wcbluepages/bluepages/app/fixtures/initial.json
 ```
