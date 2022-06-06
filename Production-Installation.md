@@ -36,6 +36,13 @@ You will need access on:
    source /usr/local/apps/env/bin/activate
    ```
    *__Note__: If NOT using Ubuntu 22.04 Jammy LTS, you will need to install each of the dependencies in `deploy/production_linux_deps.sh` by hand (unless you are running 20.04 Focal LTS, in which case you can run `deploy/linux_deps.sh` which was intended for development installation which is currently bound to Focal).
+1. Configure special file permissions:
+   ```
+   sudo groupadd mediausers
+   sudo adduser www-data mediausers
+   sudo chgrp -R mediausers /usr/local/apps/wcbluepages/bluepages/media_root
+   sudo chmod -R 770 /usr/local/apps/wcbluepages/bluepages/media_root
+   ```
 
 ## DJ Alias:
 The following steps create the shortcut `dj` to replace needing to write `/usr/local/apps/env/bin/python /usr/local/apps/wcbluepages/bluepages/manage.py` everytime you need to run a common Django command.
@@ -51,7 +58,12 @@ To use your new alias either log out and back in again, or run:
 ```
 source /etc/bash.bashrc
 ```
-From now on, every time you connect to the server you will have access to these shortcuts
+From now on, every time you connect to the server you will have access to these shortcuts.
+
+Once `dj` is working, test it out by organizing your static media where your server can find it later:
+```
+dj collectstatic
+```
 
 ## Database:
 1. __Create Your Database User__ : Replace `{USERNAME}` with an appropriate username for your database user below. You will be prompted to provide a new `{PASSWORD}` as well.
@@ -85,6 +97,7 @@ From now on, every time you connect to the server you will have access to these 
    dj loaddata /usr/local/apps/wcbluepages/bluepages/address/fixtures/initial.json
    dj loaddata /usr/local/apps/wcbluepages/bluepages/app/fixtures/initial.json
    ```
+
 # App Server Initialization and Configuration
 1. More Local Settings updates:
    ```
