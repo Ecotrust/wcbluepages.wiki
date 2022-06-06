@@ -11,7 +11,8 @@ You will need access on:
 * Port 80: for HTTP
 * Port 443: for HTTPS
 * Port ???: for SSH (choose your own adventure!)
-## Initial Setup
+# Installation
+## Initial Setup [Stack]
 1. SSH into your server
 1. Bring it up-to-date with:
    ```
@@ -37,6 +38,7 @@ You will need access on:
    *__Note__: If NOT using Ubuntu 22.04 Jammy LTS, you will need to install each of the dependencies in `deploy/production_linux_deps.sh` by hand (unless you are running 20.04 Focal LTS, in which case you can run `deploy/linux_deps.sh` which was intended for development installation which is currently bound to Focal).
 
 ## DJ Alias:
+The following steps create the shortcut `dj` to replace needing to write `/usr/local/apps/env/bin/python /usr/local/apps/wcbluepages/bluepages/manage.py` everytime you need to run a common Django command.
 
 `sudo vim /etc/bash.bashrc`
 
@@ -45,7 +47,6 @@ Add the following lines to the bottom:
 alias dj="/usr/local/apps/env/bin/python /usr/local/apps/wcbluepages/bluepages/manage.py"
 alias djrun="dj runserver 0.0.0.0:8000"
 ```
-
 To use your new alias either log out and back in again, or run:
 ```
 source /etc/bash.bashrc
@@ -84,3 +85,40 @@ From now on, every time you connect to the server you will have access to these 
    dj loaddata /usr/local/apps/wcbluepages/bluepages/address/fixtures/initial.json
    dj loaddata /usr/local/apps/wcbluepages/bluepages/app/fixtures/initial.json
    ```
+# SERVE
+1. More Local Settings updates:
+   ```
+   vim /usr/local/apps/wcbluepages/bluepages/bluepages/local_settings.py
+   ```
+   Update `ALLOWED_HOSTS` and `SECRET_KEY`:
+   * `ALLOWED_HOSTS` 
+      * This is a list of strings of the URLs you wish to allow your site to be accessed at. If your website is 'foo.com', then your value may look something like this:
+         * `[ 'foo.com', 'www.foo.com' ]`
+      * If you're not too concerned about security, accept any connection with `[ '*' ]`
+   * `SECRET_KEY`:
+      * This is just a random string that the server uses to verify that it's talking to itself or another approved server. You should never need to remember this or type it in, so button mash and make it complex and log.
+1. Install and initialize NGINX and uWSGI:
+   ```
+   sudo /usr/local/apps/wcbluepages/deploy/init_servers.sh
+   ```
+1. Configure NGINX
+   Edit the nginx configuration:
+   ```
+   sudo vim /etc/nginx/sites-available/bluepages
+   ```
+   Update the following:
+      * `server_name`: replace `_` with the url(s) and/or IP address(es) you intend to access the site with
+1. Test and restart NGINX
+   Test NGINX with the following command:
+   ```
+   sudo nginx -t
+   ```
+   You should see a message confirming that the configuration file is good. If not, review your changes.
+
+   If the configuration file checks out, restart nginx:
+   ```
+   sudo service nginx restart
+   ```
+
+
+
