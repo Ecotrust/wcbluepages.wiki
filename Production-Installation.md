@@ -85,7 +85,7 @@ From now on, every time you connect to the server you will have access to these 
    dj loaddata /usr/local/apps/wcbluepages/bluepages/address/fixtures/initial.json
    dj loaddata /usr/local/apps/wcbluepages/bluepages/app/fixtures/initial.json
    ```
-# SERVE
+# App Server Initialization and Configuration
 1. More Local Settings updates:
    ```
    vim /usr/local/apps/wcbluepages/bluepages/bluepages/local_settings.py
@@ -120,5 +120,23 @@ From now on, every time you connect to the server you will have access to these 
    sudo service nginx restart
    ```
 
+## Certbot (HTTPS/SSL)
+1. Ensure you have the latest Snap packages, and replace any prior Certbot installations:
+   ```
+   sudo snap install core
+   sudo snap refresh core
+   sudo apt-get remove certbot
+   sudo snap install --classic certbot
+   sudo ln -s /snap/bin/certbot /usr/bin/certbot
+   sudo certbot --nginx
+   ```
+1. Answer the prompts from Certbot:
+   * Email address for renewal notifications (your address or that of your team)
+   * Read the terms and accept with `Y`
+   * Share your email address with EFF? (Y/N)
+   * If you entered multiple names for 'server_name' in your bluepages.conf file, specify which ones you wish to get certificates for (or just hit enter to accept all).
 
-
+# TODO:
+* [ ] Uptime monitoring
+* [ ] Hardware monitoring
+* [ ] Automatic updates
