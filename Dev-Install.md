@@ -38,6 +38,16 @@ alias dj="/usr/local/apps/env/bin/python /usr/local/apps/wcbluepages/bluepages/m
 alias djrun="dj runserver 0.0.0.0:8000"
 ```
 
+To use the newly added alias you must exit your VM:
+```
+ctrl+d
+```
+
+Then SSH back in:
+```
+vagrant ssh
+```
+
 ### Database:
 Create the DB ('12' for 20.04 Focal -- use '14' below for 22.04 Jammy):
 ```
