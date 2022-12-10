@@ -64,3 +64,17 @@ dj createsuperuser
 dj loaddata /usr/local/apps/wcbluepages/bluepages/address/fixtures/initial.json
 dj loaddata /usr/local/apps/wcbluepages/bluepages/app/fixtures/initial.json
 ```
+
+### Building Javascript with Node.js
+If you edit any javascript, you will need to build new minified files. 
+Before you can build, you will need to use npm to install the dependencies for each of your javascript modules. Once you've run your installation your first time, you should be able to just 'build' afterward.
+#### To install on your VM
+```
+cd /usr/local/apps/wcbluepages/bluepages/app/static/app/js/
+npm run install
+```
+#### To build on your VM
+```
+cd /usr/local/apps/wcbluepages/bluepages/app/static/app/js/
+npm run build
+```
