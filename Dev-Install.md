@@ -76,6 +76,11 @@ dj loaddata /usr/local/apps/wcbluepages/bluepages/app/fixtures/initial.json
 ### Building Javascript with Node.js
 If you edit any javascript, you will need to build new minified files. 
 Before you can build, you will need to use npm to install the dependencies for each of your javascript modules. Once you've run your installation your first time, you should be able to just 'build' afterward.
+#### Prerequisite:
+```
+sudo apt install npm
+```
+
 #### To install on your VM
 ```
 cd /usr/local/apps/wcbluepages/bluepages/app/static/app/js/
