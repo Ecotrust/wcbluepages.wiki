@@ -59,6 +59,14 @@ local   all             postgres                                trust
 Restart Postgres, then apply the database migrations
 ```
 sudo service postgresql restart
+```
+If you have a SQL dump to start from:
+```
+sudo -u postgres psql bluepages < /PATH/TO/YOUR/DUMP.sql
+```
+
+Else:
+```
 dj migrate
 dj createsuperuser
 dj loaddata /usr/local/apps/wcbluepages/bluepages/address/fixtures/initial.json
