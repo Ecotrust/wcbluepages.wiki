@@ -73,6 +73,22 @@ dj loaddata /usr/local/apps/wcbluepages/bluepages/address/fixtures/initial.json
 dj loaddata /usr/local/apps/wcbluepages/bluepages/app/fixtures/initial.json
 ```
 
+### Run Dev Application
+First, create and update your local settings:
+```
+cp /usr/local/apps/wcbluepages/bluepages/bluepages/local_settings.py.template /usr/local/apps/wcbluepages/bluepages/bluepages/local_settings.py
+vim /usr/local/apps/wcbluepages/bluepages/bluepages/local_settings.py
+```
+* Remove the DATABASES section
+* Ensure `DEBUG = True`
+* Save
+
+Now you can run the Django Dev Server:
+```
+djrun
+```
+You should see your site at [http://localhost:8000](http://localhost:8000)
+
 ### Building Javascript with Node.js
 If you edit any javascript, you will need to build new minified files. 
 Before you can build, you will need to use npm to install the dependencies for each of your javascript modules. Once you've run your installation your first time, you should be able to just 'build' afterward.
