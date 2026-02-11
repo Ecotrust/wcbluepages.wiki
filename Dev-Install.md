@@ -48,7 +48,7 @@ vagrant ssh
 ### Database:
 ```
 sudo -u postgres createdb bluepages
-sudo vim /etc/postgresql/14/main/pg_hba.conf
+sudo vim /etc/postgresql/16/main/pg_hba.conf
 ```
 
 Edit the config so that the first uncommented line (near the bottom) has the method 'trust':
